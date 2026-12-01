@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspaces/app:cached
+    env_file:
+      - ../.env
+    # Keep the container running so VS Code can attach to it
+    command: sleep infinity
