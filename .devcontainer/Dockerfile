@@ -20,10 +20,10 @@ RUN groupadd --gid $USER_GID $USERNAME \
     && useradd --uid $USER_UID --gid $USER_GID -m $USERNAME
 
 # 2. Pre-create the workspace directory with correct permissions
-RUN mkdir -p /workspaces/app && chown -R $USERNAME:$USERNAME /workspaces
+RUN mkdir -p /workspaces/advent-of-code && chown -R $USERNAME:$USERNAME /workspaces
 
 # Set the working directory early
-WORKDIR /workspaces/app
+WORKDIR /workspaces/advent-of-code
 
 # Switch to the non-root user
 USER $USERNAME

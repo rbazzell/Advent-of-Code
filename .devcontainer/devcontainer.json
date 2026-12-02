@@ -1,8 +1,8 @@
 {
   "name": "Advent of Code",
   "dockerComposeFile": "docker-compose.yml",
-  "service": "app",
-  "workspaceFolder": "/workspaces/app",
+  "service": "advent-of-code",
+  "workspaceFolder": "/workspaces/advent-of-code",
 
   // Set the remote user to the one created in the Dockerfile
   "remoteUser": "vscode",

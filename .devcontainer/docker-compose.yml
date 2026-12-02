@@ -1,10 +1,10 @@
 services:
-  app:
+  advent-of-code:
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
     volumes:
-      - ..:/workspaces/app:cached
+      - ..:/workspaces/advent-of-code:cached
     env_file:
       - ../.env
     # Keep the container running so VS Code can attach to it
