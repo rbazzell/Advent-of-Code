@@ -32,7 +32,7 @@ USER $USERNAME
 ENV PATH="/home/${USERNAME}/.local/bin:${PATH}"
 
 # Install Python dependencies
-RUN pip install --no-cache-dir advent-of-code-data
+RUN pip install --no-cache-dir advent-of-code-data numpy scipy
 
 # Set the default shell to bash for a better terminal experience
 ENV SHELL=/bin/bash
