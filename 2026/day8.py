@@ -7,11 +7,11 @@ examples = puzzle.examples #returns list of Example objects
 input_data = puzzle.input_data #returns string of input data
 
 data = examples[0].input_data
-#data = input_data
+data = input_data
 
 data = data.split("\n")
 
-from math import sqrt
+from math import isqrt
 
 
 def parse_parameters(data):
@@ -25,45 +25,42 @@ def triangle(n):
     return (n * (n + 1)) // 2
 
 def untriangle(n):
-    return sqrt(8 * n + 1) - 1 // 2
+    return (isqrt(8 * n + 1) - 1) // 2
 
 def solution_a():
     seed, start, length = parse_parameters(data)
 
-    password = seed
-    i = 1
-    while len(password) < start + length:
-        password += password[i - 1 : 2 * i - 1][::-1]
-        i += 1
+    password = ""
 
-    return password[start - 1 : start + length - 1]
+    n = len(seed)
+    for i in range(start - 1, start + length - 1):
+        while i >= n:
+            t = untriangle(i - n)
+            r = i - n - triangle(t)
+            
+            i = 2 * t - r
+        password += seed[i]
+
+    return password
 
 def solution_b():
     seed, start, length = parse_parameters(data)
     start += 100_000_000_000_000 # 100 trillion
 
-    #                  VV our password (start = 14, length = 2)
-    # 00000 1 23 456 7890
-    # abcde a cd edc caed
-    # 00000 1 22 333 4444
-    #   ^
-    # seed length = 5
-    #
-    # indices are 14 and 15
-    # 14 - 5 = 9
-    # 9 = 6 - 3
-    # 
-        
+    password = ""
 
-    password = seed
-    i = 1
-    while len(password) < start + length:
-        password = password[i:] + password[i - 1 : 2 * i - 1][::-1]
-        i += 1
+    n = len(seed)
+    for i in range(start - 1, start + length - 1):
+        while i >= n:
+            t = untriangle(i - n)
+            r = i - n - triangle(t)
+            
+            i = 2 * t - r
+        password += seed[i]
 
-    return password[start - 1 : start + length - 1]
+    return password
 
 print(solution_b())
 #puzzle.answer_a = solution_a()
-#puzzle.answer_b = solution_b()
+puzzle.answer_b = solution_b()
 
